@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+body,h1,h2,h3,h4,.navbar-brand{font-family:'Manrope',sans-serif!important}
+body.theme-red,body{background:#f4f7fc!important}
+.navbar,.theme-red .navbar{background:#0a1f44!important;border-bottom:3px solid #0f9d8a}
+.navbar .navbar-brand{color:#fff!important;font-weight:800}
+.sidebar{background:#fff;border-right:1px solid #dbe3f0}
+.sidebar .user-info{background:linear-gradient(120deg,#0a1f44,#1554d1)!important}
+.theme-red .sidebar .menu .list li.active>:first-child span,.theme-red .sidebar .menu .list li.active>:first-child i,.sidebar .legal .copyright a{color:#1554d1!important}
+.sidebar .menu .list a{transition:background .2s,padding .2s}.sidebar .menu .list a:hover{background:#eaf1ff}
+.card{border-radius:12px;box-shadow:0 8px 24px rgba(10,31,68,.07)!important;animation:rise .5s ease both}
+.info-box{border-radius:12px;box-shadow:0 8px 24px rgba(10,31,68,.1)!important;animation:rise .5s ease both;transition:transform .2s}
+.info-box:hover{transform:translateY(-4px)}
+.bg-pink{background:#1554d1!important}.bg-cyan{background:#0f9d8a!important}.bg-light-green{background:#17803d!important}.bg-orange{background:#b45309!important}
+.table thead th{background:#0a1f44;color:#fff}
+.btn-primary,.bg-red{background:#1554d1!important;border:0!important}
+.page-loader-wrapper{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.navbar .btn{background:#1554d1!important;color:#fff!important}

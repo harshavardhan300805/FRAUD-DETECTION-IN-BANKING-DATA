@@ -1,0 +1,8 @@
+{% extends "userapp/base.html" %}{% block band %}<h1>Bulk check</h1><p>Screen up to 5,000 transactions at once.</p>{% endblock %}{% block body %}
+<div class="panel"><p>Upload a CSV (up to 5,000 rows) with columns: {{ cols }}.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="file" name="file" accept=".csv" required> <button class="btn btn-primary">Check transactions</button></form></div>
+{% if rows %}<p class="mt-4">Of {{ total }} transactions, <b>{{ high }}</b> are high risk and <b>{{ review }}</b> need review. <a download="fraud_results.csv" href="data:text/csv;base64,{{ csv }}">Download all results</a></p>
+<p>Showing up to 100 rows, highest risk first.</p>
+<div class="table-responsive"><table class="table bg-white"><thead><tr><th>Type</th><th>Amount</th><th>Risk</th><th>Result</th><th>Warning signs</th></tr></thead>
+{% for r in rows %}<tr class="{% if r.risk_percent >= 70 %}row-high{% elif r.risk_percent >= 30 %}row-review{% else %}row-low{% endif %}"><td>{{ r.type }}</td><td>{{ r.amount }}</td><td>{{ r.risk_percent }}%</td><td>{{ r.result }}</td><td>{{ r.reasons }}</td></tr>{% endfor %}
+</table></div>{% endif %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "userapp/base.html" %}{% block band %}<h1>Transaction history</h1><p>Red is high risk, amber needs review, green is low risk.</p>{% endblock %}{% block body %}
+<div class="panel"><div class="table-responsive"><table class="table bg-white mb-0">
+<thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Risk</th><th>Result</th><th>Report</th></tr></thead>
+{% for r in rows %}<tr class="{% if r.probability >= 70 %}row-high{% elif r.probability >= 30 %}row-review{% else %}row-low{% endif %}"><td>{{ r.created_at|date:"d M Y, H:i" }}</td><td>{{ r.type }}</td><td>{{ r.amount }}</td><td>{{ r.probability|floatformat:1 }}%</td><td>{{ r.result }}</td><td><a href="{% url 'user_result' r.predict_id %}">View</a> | <a href="{% url 'result_pdf' r.predict_id %}">PDF</a></td></tr>
+{% empty %}<tr><td colspan="6">No checks yet. Use Detect Fraud to test your first transaction.</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

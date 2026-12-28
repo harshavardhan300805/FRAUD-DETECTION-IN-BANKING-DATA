@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudShield</title>
+<link rel="stylesheet" href="{% static 'userapp/css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'userapp/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'userapp/css/theme.css' %}"></head>
+<body>
+<header class="site-navbar navback" style="position:fixed;top:0;width:100%"><div class="container d-flex flex-wrap justify-content-between align-items-center">
+<h1 class="mb-0 site-logo"><a href="{% url 'user_dash' %}" class="h2 mb-0">FraudShield<span class="text-primary">.</span></a></h1>
+<nav class="site-navigation"><ul class="site-menu d-flex flex-wrap list-unstyled mb-0">
+<li><a class="px-2" href="{% url 'user_dash' %}">Dashboard</a></li>
+<li><a class="px-2" href="{% url 'user_profile' %}">Profile</a></li>
+<li><a class="px-2" href="{% url 'user_predict' %}">Detect Fraud</a></li>
+<li><a class="px-2 {% if 'history' in request.path %}active{% endif %}" href="{% url 'user_history' %}">History</a></li>
+<li><a class="px-2 {% if 'bulk' in request.path %}active{% endif %}" href="{% url 'user_bulk' %}">Bulk check</a></li>
+<li><a class="px-2" href="{% url 'user_logout' %}">Logout</a></li>
+</ul></nav></div></header>
+<div class="page-band"><div class="container">{% block band %}{% endblock %}</div></div>
+<main class="container pb-5" style="min-height:50vh">
+{% for m in messages %}<div class="alert alert-warning">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+<footer class="site-footer py-4 text-center text-white">FraudShield: transaction fraud screening</footer>
+</body></html>

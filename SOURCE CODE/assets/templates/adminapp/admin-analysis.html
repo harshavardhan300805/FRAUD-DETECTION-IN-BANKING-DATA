@@ -1,0 +1,16 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Algorithm analysis</title>
+<link rel="stylesheet" href="{% static 'userapp/css/bootstrap.min.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><link rel="stylesheet" href="{% static 'userapp/css/theme.css' %}">
+</head>
+<body><div class="container py-4">
+<a href="{% url 'adaboost' %}">&larr; Back to admin</a>
+<h2>Model comparison</h2><p>5-fold cross-validation on the training dataset.</p>
+<canvas id="c" height="120"></canvas>
+<table class="table mt-4"><tr><th>Model</th><th>Accuracy %</th><th>Precision %</th><th>Recall %</th></tr>
+{% for name, m in metrics.items %}<tr><td>{{ name }}</td><td>{{ m.accuracy }}</td><td>{{ m.precision }}</td><td>{{ m.recall }}</td></tr>{% endfor %}</table></div>
+{{ metrics|json_script:"m" }}
+<script>
+const m = JSON.parse(document.getElementById('m').textContent), names = Object.keys(m);
+new Chart(document.getElementById('c'), {type: 'bar', data: {labels: names, datasets: ['accuracy','precision','recall'].map((k, i) => ({label: k, data: names.map(n => m[n][k]), backgroundColor: ['#102a43','#0b6e69','#d9822b'][i]}))}, options: {scales: {y: {min: 0, max: 100}}}});
+</script></body></html>

@@ -1,0 +1,1 @@
+{"Random Forest": {"accuracy": 99.89, "precision": 99.96, "recall": 99.66}, "AdaBoost": {"accuracy": 97.06, "precision": 94.33, "recall": 95.43}, "Logistic Regression": {"accuracy": 90.46, "precision": 76.2, "recall": 96.88}, "Multinomial NB": {"accuracy": 69.18, "precision": 47.82, "recall": 85.74}}
